@@ -11,6 +11,73 @@ tags:
 
 # OpCon MFT release notes
 
+## OpCon MFT 3.13.10
+
+**Released:** December 2026
+
+## Bug fixes
+:white_check_mark: **OCAG-659**: (MFT) JORS job/run status and step output now reports timestamps in MFT machine local time by default (add the utc=true query parameter to receive UTC as before).
+
+:white_check_mark: **OCAG-500**: Configuration file could become corrupted or truncated when written concurrently.
+
+:white_check_mark: **OCAG-571**: Framework jobs page with many jobs could timeout before loading under heavy CPU load.
+
+:white_check_mark: **OCAG-611**: The name of a variable in script command boolean arguments could be incorrectly treated as a value.
+
+:white_check_mark: **OCAG-614**: RCVFILE command could cause crash when literal % appeared in provided filename.
+
+:white_check_mark: **OCAG-623**: Robo-FTP Server no longer uses pmem/persistent dir and cloud events, which could prevent server start under some conditions.
+
+:white_check_mark: **OCAG-665**: When the OpConMFT Server service is disabled (but not deleted), the WebUI and Server Console will no longer automatically re-enable it.
+
+:white_check_mark: **OCAG-710**: When starting the scheduler service with an empty db, the next run id is automatically set to 1+currently existing run id in tracking folders.
+
+:white_check_mark: **OCAG-806**: Enabled SQLite foreign-key enforcement in Scheduler Service and cleans up existing orphaned file_tracking,
+  RUN_TS_SIG, and run_tags rows on first startup, so pruning no longer leaves the database growing unbounded.
+
+:white_check_mark: **OCAG-818**: New PGP keys now include preferred hash and compression algorithms, and a fuller list of preferred ciphers, which strict key validators require. The hash algorithm chosen when creating a key is no longer reset to SHA-1, and the default hash for new keys is now SHA-256.
+
+:white_check_mark: **OCAG-838**: Under MFT ServerConsole, on the FTP Server and SFTP Server pages, servers could fail to start when start button pressed or server service started, sporadically, due to a licensing-related race condition.
+
+:white_check_mark: **OCAG-841**: Scheduler Service could get stuck in "Starting" status for a long time when too many jobs were present.
+
+:white_check_mark: **OCAG-1071**: The -n command-line switch which minimizes the splash screen errored out, prevented scripts from executing. There is no longer a splash screen to minimize so the -n switch is now accepted again but is otherwise a no-op.
+
+:white_check_mark: **OCAG-1088**: After importing a .rsz settings file, the "Test imported settings" messagebox and similar dialogs could be hidden behind the Configurator window itself, resulting in the appearance of a stalled import at 100%.
+
+:white_check_mark: **OCAG-1132**: A malformed webhook URL could cause agent to fail license check (OpConMFT only).
+
+:white_check_mark: **OCAG-1545**: Improved performance for GETFILEARRAY, FTPGETFILEARRAY, and CSVIMPORT commands.
+
+:white_check_mark: **OCAG-1555**: The scheduler service no longer fails to start when another application has taken the scheduling port.
+
+:white_check_mark: **OCAG-1674**: SFTP uploads no longer stall against servers that advertise a very large receive window.
+
+:white_check_mark: **OCAG-1718**: Unsupported PGP keys are now rejected from import. Previously imported unsupported PGP keys no longer break encryption / decryption jobs.
+
+:white_check_mark: **OCAG-1720**: Jobs skipped files with square brackets in their names, ending with "No file found" with Reprocess Files turned on.
+
+:white_check_mark: **OCAG-1789**: Deleting a job just as its run starts no longer crashes the Scheduler Service.
+
+:white_check_mark: **OCAG-1844**: Various improvements to prevent the Scheduler Service from crashing or failing to restart under load: SQLite lock/busy errors, SQL Server pool timeouts and deadlocks are now logged as warnings and retried with backoff rather than exiting the service (with a 10-minute backstop), a run whose start can't be recorded is re-fired instead of leaving the job blocked, and the connection leak, stale remoting channel and socket-handle problems that locked restarts are fixed.
+
+:white_check_mark: **OCAG-1852**: Settings export no longer fails while the server service is running; the runtime Persistent folder is no longer exported or imported.
+
+## Improvements
+- ** Config is now automatically backed up once a day to a dated file in the ConfigBackups/ folder next to it.
+
+- ** Scheduler automatically prunes job definitions that haven't run within their job group's "Prune old data" period (OpConMFT only).
+
+- ** (MFT) JORS job/run status and step output now reports timestamps in MFT machine local time by default (add the utc=true query parameter to receive UTC as before).
+
+- ** When extra debug data is enabled, environment variables are logged on command interpreter start.
+
+- ** Added Enhanced Snapshot DB Logging to Advanced logging menu in Configurator; when enabled, framework jobs log their file tracking databases and directory listings.
+
+- ** Framework jobs now log entire job ini immediately on start.
+
+- ** Added Enhanced License Logging to Advanced logging menu in Configurator.
+
 ## OpCon MFT 3.13.9
 
 **Released:** February 2026
