@@ -49,6 +49,16 @@ Select the **Copy** button to the right of the **Share URL** field. This value c
 ## Managing Shares from the Server Console
 Shares can also be managed from the **Shares** tab in the user's settings in the OpCon MFT Server Console. Use **Add**, **Edit**, and **Delete** to manage the user's shares, and **Copy URI** to copy the share link.
 
+The **Add** and **Edit** buttons open the **Share User Folder** window, which has the following settings:
+
+| Setting | Description |
+|---|---|
+| **Shared Subdirectory:** | The folder in the user's space that the share gives access to |
+| **Expires** | When selected, the share stops being accessible after the date you set |
+| Permission options | The actions anyone with the share link can perform: **Download**, **Upload**, **List**, **Rename**, **Delete File**, **Delete Dir**, **Make Dir**, and **Post** |
+
+Select the **Submit** button to save the share.
+
 ## FAQs
 
 **How many shares can be created per user directory?**

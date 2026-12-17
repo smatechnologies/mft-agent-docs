@@ -41,6 +41,20 @@ Select the **VirtualFolders** Menu Item.
 
 Each user's settings also have a **Virtual Folders** tab, where you define virtual folders that are specific to that user.
 
+### Virtual folder permissions
+
+The **Create Virtual Folder** window has the following permission options. Each option you select allows that action in the virtual folder:
+
+- **Download**
+- **Upload**
+- **List**
+- **Rename**
+- **Delete File**
+- **Delete Dir**
+- **Make Dir**
+- **Post**
+- **Share**
+
 
 ## Sharing Folders
 

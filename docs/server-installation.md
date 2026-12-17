@@ -64,25 +64,40 @@ Saving the webhook settings restarts the **SMA OpConMFT Server 3.13** service. I
 To configure and start the OpCon MFT Server, complete the following steps:
 
 1. Select the **Server Console** in the **OpConMFT n.nn** application menu. The OpCon MFT Server Console opens.
-2. Select the **FTP Server** menu item.
+2. Select **FTP Server** from the menu on the left.
 
    ![Server Configuration](../static/img/opcon-mft-server-start-ftp-server.png)
 
-3. Web file sharing starts disabled: setup turns the HTTP and HTTPS listeners off. To enable it, enter a port number for the HTTPS port (recommended) or the HTTP port. HTTPS protects user logins and files in transit.
-4. Select the **Start FTP** button to start the FTP server.
+3. (Optional) To enable web file sharing over HTTPS (recommended), select the **SSL/TLS Options** tab and enter a port number in the **HTTPS Port (Usually 443):** field. HTTPS protects user logins and files in transit.
+4. (Optional) To enable web file sharing over HTTP instead, select the **General Settings** tab and enter a port number in the **HTTP Port:** field.
+5. Select the **Apply** button. The settings are saved.
+6. Select the **Start FTP** button. The FTP server starts and the button changes to **Stop FTP**.
+
+If the button already reads **Stop FTP**, the FTP server is running.
 
 For additional information on FTP and SFTP server configuration fields, open the help file by selecting **Server Help File** in the **OpConMFT n.nn** application menu.
 
+### Default listeners
+
+Setup creates two servers, **FTP Server** and **SFTP Server**, and sets their listeners as follows. A port value of `0` means the listener is disabled. Web file sharing starts disabled because setup turns the HTTP and HTTPS listeners off.
+
+| Server | Listener | Port set by setup |
+|---|---|---|
+| FTP Server | FTP | `21`, or `0` if another program is using port 21 |
+| FTP Server | FTPS implicit | `990`, or `0` if another program is using port 990 |
+| FTP Server | HTTP and HTTPS | `0` |
+| SFTP Server | SFTP | `22`, or `0` if another program is using port 22 |
+
 ### SFTP server
 
-Setup creates an SFTP server alongside the FTP server. The SFTP server listens on port 22 when that port is free, and starts automatically once its SSH host key exists. You configure and start the SFTP server from the **SFTP Server** menu item in the OpCon MFT Server Console, the same way as the FTP server.
+Setup creates RSA and ECDSA host keys for the SFTP server and sets the SFTP server to run. You configure and start the SFTP server from **SFTP Server** in the menu on the left of the OpCon MFT Server Console, the same way as the FTP server. The SFTP server window has a **Port:** field on the **General Settings** tab, host key settings on the **Server Keys** tab, and a **Start SFTP** button.
 
 ## Define OpCon MFT Server users
 
 All users who retrieve or deposit files on the OpCon MFT Server must be configured directly within the server. To manage server users, complete the following steps:
 
 1. Select the **Server Console** in the **OpConMFT n.nn** application menu. The OpCon MFT Server Console opens.
-2. Select the **Users** menu item.
+2. Select **Users** from the menu on the left.
 
    ![User Definition](../static/img/opcon-mft-server-define-user.png)
 
@@ -93,6 +108,18 @@ All users who retrieve or deposit files on the OpCon MFT Server must be configur
    | **New** | Creates a new server user |
    | **Edit** | Modifies the selected user definition |
    | **Remove** | Deletes the selected user |
+
+The **User Settings** window has the **User  or Group:** and **Authentication Type:** fields at the top, and the following tabs:
+
+| Tab | Contents |
+|---|---|
+| **General** | The **Connection Type:** options (**FTP**, **SFTP**, or **Both**), the **Domain:**, **Password:**, **Verify Password:**, **Max Transfer Rate:**, **Max Size:**, and **Email Address:** fields, the **Access expires:** and **Account Locked Out** options, the **Home Folder** settings with the home folder permissions and the **HTTP Upload PGP Key:** field, and the **Manage SSH Public Keys** button |
+| **IP Restriction** | Whether the user can connect from any IP address (**No Restricted Access**), only from the listed addresses (**Allow only IP addresses listed below**), or from any address except the listed ones (**Refuse the IP addresses listed below**). Enter one IP address per line. Wildcards such as `129.*` are allowed. |
+| **Virtual Folders** | Virtual folders that apply to this user only. See [Virtual Folders](./server-virtual-folders.md). |
+| **PW Mgmt** | The **Minimum password length:** and **Maximum password age (in days):** fields, and the **User must change password at next logon** option |
+| **Shares** | The user's shared folders. See [Server File Sharing](./server-file-sharing.md). |
+
+A **Max Transfer Rate:** of `0` means unlimited. The home folder **Max Size:** value is in MB.
 
 For additional information on user definition fields, open the help file by selecting **Server Help File** in the **OpConMFT n.nn** application menu, then select **Server Console > Users**.
 
