@@ -46,8 +46,6 @@ Examples
 
 To rename the extension of the files in the file set .csv use the following definitions:
 
-To append a date to all filenames (date format can be defined using tokens) in the file set use the following definitions:
-
   Rename Search Pattern   ^(.*)\.[^.]+$
   Rename Replace Pattern  "${1}.csv"
 
@@ -60,11 +58,11 @@ To add a date directory (date format can be defined using tokens) the files in t
 
 ## Tasks Overview
 
-A task within the OpCon MFT Agent consists of multiple steps that run in a specific order. These invidual steps are persisted and provide
+A task within the OpCon MFT Agent consists of multiple steps that run in a specific order. These individual steps are persisted and provide
 a restart point after a file transfer failure occurs.
 
-An OpCon task has a unique jobId generated everytime an OpCon task is started or restarted. An OpCon MFT Agent task also has a unique jobId generated
-everytime an OpCon MFT task is started. When a failed OpCon MFT task is restarted, the OpCon MFT task has a new jobId while the OpCon MFT task restarts
+An OpCon task has a unique jobId generated every time an OpCon task is started or restarted. An OpCon MFT Agent task also has a unique jobId generated
+every time an OpCon MFT task is started. When a failed OpCon MFT task is restarted, the OpCon task has a new jobId while the OpCon MFT task restarts
 using the existing jobId.
 
 Tasks operate on a "file set". A file set can be thought of as a group of files that a task step is currently working on. A particular task step may cause
@@ -74,7 +72,7 @@ without inadvertently duplicating steps for a given file.
 
 **Supported Job Steps**.
 
-While the OpCon MFT Agent supports mans different steps, the OpConMFT JobType currently supports the following steps:
+While the OpCon MFT Agent supports many different steps, the OpConMFT JobType currently supports the following steps:
 
 - **get** step is associated with an endpoint and creates the file set according to the File Filter information that is used for the subsequent steps.
 - **put** step is associated with an endpoint and delivers the file set to the defined location.
@@ -99,7 +97,7 @@ The **_get_** step searches the defined **_File Path_** for file names that matc
 | Field                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Endpoint**            | Select the required endpoint from the list (the list includes both local and remote (site) endpoints). This defines which endpoint to use to retrieve the file set. A local endpoint is relative to the installed OpConMFT Agent and is either a UNC Path or a Windows directory. When using a UNC Path, the user associated with the OpConMFT Agent must have the required privileges to access the required file set. |
-| **File Filter**         | This defines the files to be included in the file set. It supports wild cards (?) and (\*) as well as multiple definitions seperated by the pipe ('\|') character (i.e. \*.csv\|\*.xls). When requiring all files in the directory the definition \* should be used instead of \*.\* as the second definition only selects files that have a name and and extension.                                                         |
+| **File Filter**         | This defines the files to be included in the file set. It supports wild cards (?) and (\*) as well as multiple definitions separated by the pipe ('\|') character (i.e. \*.csv\|\*.xls). When requiring all files in the directory the definition \* should be used instead of \*.\* as the second definition only selects files that have a name and an extension.                                                         |
 | **File Path**           | An optional definition that defines the path to check for files to add to the file set. If present the value is relative to the default definition associated with the endpoint.                                                                                                                                                                                                                                                 |
 | **Timeout**             | An optional field that indicates how many minutes the **_get_** step should wait for the source files if no files are present when the task starts (default value is 1 minute).                                                                                                                                                                                                                                                  |
 | **Retain Source Files** | This field indicates whether the source files associated with the **_get_** step stay in the source location. True keeps the source files in place; False moves them out of the source location once the file set is created (values True : False - default False). Mutually exclusive with Reprocess Files.                                                                                                                                                                                                                      |
@@ -161,9 +159,9 @@ The **_decompress_** step inflates compressed files from the current file set. A
 ![Decompress Section](../static/img/opconmft-decompress-section.png)
 
 | Field              | Description                                                                                                                                                                                                                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Password**       | An optional definition that defines a password that must be used to decompress the file.                                                                                                                                                                                            |
-| **Extract Filter** | The compressed file could contain multiple files and it is therefore possible to only require specific files within the compressed file. Use **\*** to extract all files or specific files by defining a file type using wild cards. Multiple types can be entered using the pipe ( | ) character as a separation character (i.e. \*.csv | \*.xls). |
+| **Extract Filter** | The compressed file could contain multiple files and it is therefore possible to only require specific files within the compressed file. Use **\*** to extract all files or specific files by defining a file type using wild cards. Multiple types can be entered using the pipe ('\|') character as a separation character (i.e. \*.csv\|\*.xls). |
 
 ### Encryption
 
@@ -181,7 +179,7 @@ The **_encrypt_** step is used to encrypt files in the task's current file set w
 
 | Field              | Description                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File Filter**    | This defines the files of the file set to be included in encrypted file. It supports wild cards (?) and (\*) as well as multiple definitions seperated by the pipe ('\|') character (i.e \*.dt1\|\*.dt2). When requiring all files in the file set \* should be used instead of \*.\* as the second definition only selects files that have a name and and extension. |
+| **File Filter**    | This defines the files of the file set to be included in encrypted file. It supports wild cards (?) and (\*) as well as multiple definitions separated by the pipe ('\|') character (i.e \*.dt1\|\*.dt2). When requiring all files in the file set \* should be used instead of \*.\* as the second definition only selects files that have a name and an extension. |
 | **Key**            | Unique identifier of the public key used for encryption. Select the key name from the list.                                                                                                                                                                                                                                                                      |
 | **Signature Type** | The encoding type used to encode the Signing Key. Select the encoding type from the list (values MD5 : RIPE160 : SHA1 : SHA256 : SHA512 : SHA3 - 256 : SHA3 - 512 - default SHA256).                                                                                                                                                                             |
 | **Signing Key**    | Digital signature enabling the recipient of the file to verify the authenticity of the information's origin, and also verify that the information has not been tampered with. Select the Signing key name from the list.                                                                                                                                         |
@@ -196,7 +194,7 @@ The **_decrypt_** step decrypts PGP (or GPG) encrypted source files in the curre
 
 | Field           | Description                                                                                                                                                                                                                                                                                                                                              |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File Filter** | This defines the files of the file set to be decrypted. It supports wild cards (?) and (\*) as well as multiple definitions separated by the pipe ('\|') character (i.e \*.dt1\|\*.dt2). When requiring all files in the file set \* should be used instead of \*.\* as the second definition only selects files that have a name and and extension. |
+| **File Filter** | This defines the files of the file set to be decrypted. It supports wild cards (?) and (\*) as well as multiple definitions separated by the pipe ('\|') character (i.e \*.dt1\|\*.dt2). When requiring all files in the file set \* should be used instead of \*.\* as the second definition only selects files that have a name and an extension. |
 
 ### Failure Criteria
 

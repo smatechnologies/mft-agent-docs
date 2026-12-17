@@ -55,7 +55,7 @@ At this time, MFT only has support for asymmetric PGP encryption, with the use o
 
 PGP encryption is currently defined using the OpCon MFT Agent Web Server. A connection to the OpCon MFT Agent Web Server requires a user / password for system where the OpCon MFT Agent is installed (not an OpCon user).
 
-![OpCon MFT Agent Details](../static/img/OpCon MFT-agent-details.png)
+![OpCon MFT Agent Details](../static/img/opconmft-agent-details.png)
 
 To define PGP keys, edit the associated OpCon MFT agent details using Solution Manager.
 Select the **OpCon MFT Agent Settings** TAB and then select **PGP Key Management**. 
@@ -77,13 +77,16 @@ Field                           | Description
 ------------------------------- | -----------
 **Key User Name**               | (Required) The name that is assigned to this key-pair consisting of alphanumeric characters. 
 **Key Comment**                 | Comment associated with the definition.
-**Key E-Mail Address**          | Email address associated with the definition.  
-**Key Algorithm**               | Select the encryption algorithm (***RSA, DSA(DH/DSS)***).
-**Key Size**                    | Select the encryption key size (***4096, 2048, 1024***).
-**Key Expires**                 | Select the key expiration date (***Never or enter an expiration date***).
-**Key PassPhrase**              | Define a Passphrase.
-**Key PassPhrase Verification** | Re-enter the Passphrase for verification.
-**Save PassPhrase**             | Select ***Save Passphrase*** to store it in the encrypted password store for use for automatic use with OpCon MFT PGP commands.
+**Key Email Address**           | Email address associated with the definition.  
+**Key Algorithm**               | (Required) Select the encryption algorithm (***RSA, DSA (DH/DSS)***).
+**Key Size (Bits)**             | (Required) Select the encryption key size (***4096, 2048, 1024***). The default is 2048.
+**Preferred Hash Algorithm**    | (Required) Select the hash algorithm that the key prefers for signatures (***MD5, SHA-1, RIPEMD-160, SHA-224, SHA-256, SHA-384, SHA-512***). The default is SHA-256. For DSA keys, this field is not available and SHA-256 is used.
+**Preferred Symmetric Cipher**  | (Required) Select the symmetric cipher that the key prefers (***AES-256, AES-128, CAST5, TripleDES, Blowfish, Twofish***). The default is AES-256.
+**Key Expires**                 | (Required) Select the key expiration date (***Never*** or ***On Date:*** with a date in the future).
+**Key Passphrase**              | (Required) Define a Passphrase.
+**Key Passphrase Verification** | (Required) Re-enter the Passphrase for verification.
+**Save Passphrase**             | Select ***Save Passphrase*** to store it in the encrypted password store for use for automatic use with OpCon MFT PGP commands. This option is selected by default.
+**Old PGP 2.0 Compatibility**   | Select this option to create a key that is compatible with PGP 2.6.
 
 When completed select the **OK** to save the new definition.
 
@@ -100,6 +103,8 @@ Field                           | Description
 **Browse**                      | Browse to the folder where the key or keyring is located. The key pair you are importing may be a single file, or could be several depending on the application it was created on and exported from.
 
 When completed select the **OK** to save the new definition.
+
+Keys that the OpCon MFT Agent cannot use for encryption or decryption, such as EdDSA (Ed25519) keys or keys with an ECDH Curve25519 subkey, are not imported. A message names each key that was not imported.
 
 ## TLS Certificates and Signing Requests
 A certificate is a digitally signed document that identifies a person, organization, or server and provides a copy of their public key for encryption. The digital signature may either be that of a third party Certificate Authority (CA) or the certificate may have been ***self-signed*** by its creator. The CA may be a well-known public organization that investigates and verifies the identity of an applicant before signing a certificate on their behalf or it could be software running on a server on your company's internal network. Data encrypted with the certificate's public key can only be decrypted using the private key held by the owner of the certificate.
@@ -138,12 +143,12 @@ Select the **Create** button.
 Field                     | Description
 --------------------------| -----------
 **Country**               | (Required) The value of Country is typically a 2-letter code. Example: US for United States of America. 
-**State/Provive/Region**  | (Required) A value indicating the state, province or region within the country.
+**State/Province/Region**  | (Required) A value indicating the state, province or region within the country.
 **City/Town**             | (Required) the name of the city or town within the state, province or region.  
 **Organization**          | (Required) Full legal name of an organization or person.
 **Unit**                  | (Required) Branch of organization. Examples: IT, marketing, etc.
 **Common Name**           | (Required) Fully qualified name this certificate is used to identify. Example: ftp.opcon-mft.com.This is also used as the first Subject Alternative Name.
-**E-mail Address**        | (Required) Valid email address associated with the certificate.
+**Email Address**         | (Required) Valid email address associated with the certificate.
 **Password**              | (Required) The password associated with the certificate.
 **Verify Password**       | (Required) Retype the password in the verification box.
 
@@ -155,7 +160,7 @@ Select the **Import** button to import a certificate received from a CA.
 
 Field                     | Description
 --------------------------| -----------
-**Certificate Usage**     | (Required) Imported certificates are used for authentication (***Authentication***). 
+**This certificate is for** | (Required) Imported certificates are used for authentication (***Authentication***). 
 **Certificate File**      | (Required) The file name of the supplied key file. If you only have a single file with a .p12 or .pfx extension it may be a PKCS #12 container file. That type of file may hold both a public certificate and its matching private key. To import a PKCS #12 file containing both, enter the file name in the Certificate File field and leave the Private Key File name field empty.
 **Private Key File**      | The file name of the private key file, if provided.  
 **Password**              | (Required) The supplied password used during certificate import.
@@ -182,7 +187,7 @@ Every type of secure connection supported by OpCon MFT requires trusting the rem
 
 SSH keys are currently defined using the OpCon MFT Agent Web Server. A connection to the OpCon MFT Agent Web Server requires a user / password for system where the OpCon MFT Agent is installed (not an OpCon user).
 
-![OpCon MFT Agent Details](../static/img/OpCon MFT-agent-details.png)
+![OpCon MFT Agent Details](../static/img/opconmft-agent-details.png)
 
 To define SSH Keys, edit the associated OpCon MFT agent details using Solution Manager.
 Select the **OpCon MFT Agent Settings** TAB and then select **SSH Key Management**.
@@ -196,7 +201,7 @@ Field                           | Description
 **Key Pair Creation**           | Select **Create Key** to create an SSH key pair. The necessary steps must be taken to place the corresponding public key in the appropriate place on the server.
 
 ### Import SSH Private Key
-To import a SSH key, select the **Import Private Key** function and the **IMPORT SSH PRIVATE KEY** dialogue appears.
+To import a SSH key, select the **Import Key** button in the **Import Private Key** area. The **Import SSH Private Key** window is displayed.
 
 ![SSH Keys](../static/img/encryption-import-ssh-keys.png)
 
@@ -210,7 +215,7 @@ When completed select the **OK** to import the SSH Key.
 If necessary select **Copy Public Key** to extract a copy of the public key.
 
 ### Key Pair Creation
-To create a SSH key, select the **Key Pair Creation** function and the **CREATE SSH PRIVATE KEY** dialogue appears.
+To create a SSH key, select the **Create Key** button in the **Key Pair Creation** area. The **Create SSH Private Key** window is displayed.
 
 ![SSH Keys](../static/img/encryption-create-ssh-keys.png)
 
@@ -220,7 +225,9 @@ Field                           | Description
 **Key PassPhrase**              | Enter the passphrase that may be associated with this SSH key (if any). The passphrase is encoded and saved for use when logging onto this particular SSH server.
 **Key PassPhrase Verification** | Re-enter the passphrase for verification.
 **Key Algorithm**               | Select the algorithm to use (***RSA, DSA(DH/DSS), ECDSA or Ed25519***).
-**Key Size (bits)**             | Select the key size (***1024, 2048, 3072, 4096***).
+**Key Size(Bits)**              | Select the key size. For RSA and DSA keys, the sizes are ***1024, 2048, 3072, 4096***. For ECDSA keys, the sizes are ***256, 384, 512***. Ed25519 keys are 256 bits.
+
+Ed25519 keys must be in OpenSSH format with no passphrase. When you select Ed25519, the passphrase fields are not available. To import an Ed25519 key, the key must be in OpenSSH format without a passphrase.
 
 When completed select the **OK** to import the SSH Key.
 If necessary select **Copy Public Key** to extract a copy of the public key. You can export the public key in **OpenSSH**, **SSH1** or **SSH2** format.
@@ -237,7 +244,7 @@ A TLS certificate secures the connection between two systems at the transport la
 
 **Can OpCon MFT generate its own SSH keys?**
 
-Yes. Select **Key Pair Creation** in the SSH Key Management section to generate an SSH key pair using RSA, DSA, ECDSA, or Ed25519, with a key size selected from the **Key Size (bits)** options. After creation, the corresponding public key must be placed in the appropriate location on the remote SFTP server.
+Yes. Select **Key Pair Creation** in the SSH Key Management section to generate an SSH key pair using RSA, DSA, ECDSA, or Ed25519, with a key size selected from the **Key Size(Bits)** options. After creation, the corresponding public key must be placed in the appropriate location on the remote SFTP server.
 
 **What is ASCII armoring for PGP?**
 

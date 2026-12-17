@@ -31,7 +31,7 @@ The agent installation consists of running the installer program and accepting t
 
 ### Retrieve the OpCon MFT Agent port number
 
-After the restart, retrieve the port number for communication with OpCon. This port number was automatically configured during the installation process.
+After the restart, retrieve the port number for communication with OpCon. The installer assigns this port automatically: it uses port `41100`, or the next free port if `41100` is already in use.
 
 To retrieve the port number, complete the following steps:
 
@@ -78,12 +78,12 @@ The OpCon MFT Agent can be configured to send notifications. To enable notificat
    | **Site Name** | Enter a name to identify the SMTP connection |
    | **Server URL / IP Address** | Enter the address of the SMTP service |
    | **Server Port** | Adjust the port number if required (default is 25) |
-   | **UserId / Password** | Enter credentials for the SMTP service |
-   | **No TLS / Explicit TLS / Implicit TLS** | Select the TLS option for the SMTP service |
+   | **User ID** / **Password** | Enter credentials for the SMTP service |
+   | **Server TLS Mode** | Select **No TLS**, **Explicit TLS**, or **Implicit TLS** for the SMTP service |
    | **From** | Enter the name to use as the sender for all notifications from the OpCon MFT Agent |
    | **Send To** | Enter a recipient address to use when the **Test** button is selected |
 
-3. Select the **Test** button to send a test message. If the connection fails, the software tests various TLS and port options to find a valid connection.
+3. Select the **Test** button to send a test message. If the test fails, the Configurator offers to run automatic configuration, which tries other combinations of TLS mode and port to find a working connection.
 4. Once changes are complete, restart the **SMA OpConMFT 3.13 Scheduler Service**.
 
 :::note
@@ -120,7 +120,7 @@ The installer replaces an existing installation when you upgrade from version 3.
 
 Updating the OpCon MFT Agent requires careful preparation to avoid communication issues. To upgrade the agent, complete the following steps:
 
-1. Back up the configuration files. In the installation directory (default: `C:\Program Files\OpConMFT 3.13`), open the `programdata` folder and copy `config.xml` and `SchedulerService.sqlite` to a safe location. A server snapshot is also recommended as an additional restore point.
+1. Back up the configuration files. In the installation directory (default: `C:\Program Files\OpConMFT 3.13`), open the `ProgramData` folder and copy `config.xml` and `SchedulerService.sqlite` to a safe location. A server snapshot is also recommended as an additional restore point.
 2. Confirm that no OpCon MFT jobs are currently running.
 3. Stop the OpCon MFT Agent communication to prevent new job runs during the upgrade.
 4. Stop the Windows OpCon MFT services.

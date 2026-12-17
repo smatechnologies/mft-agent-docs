@@ -20,7 +20,7 @@ Group definitions control the attributes shared by all tasks that run under a gi
 
 Group definitions are currently defined using the OpCon MFT Agent Web Server. A connection to the OpCon MFT Agent Web Server requires a user / password for system where the OpCon MFT Agent is installed (not an OpCon user).
 
-![OpCon MFT Agent Details](../static/img/OpCon MFT-agent-details.png)
+![OpCon MFT Agent Details](../static/img/opconmft-agent-details.png)
 
 To define Groups, edit the associated OpCon MFT agent details using Solution Manager.
 Select the **OpCon MFT Agent Settings** TAB and then select **Settings**.
@@ -30,7 +30,7 @@ From the initial page, select **SETTINGS** and then **GROUPS** for defining grou
 
 Tasks within the OpCon MFT Agent are associated with a specific group that defines general attributes for how they run. The group name is derived
 from the OpCon **Department Name** with special characters removed. The default group defined for the OpCon MFT Agent environment is **General**.
-When a OpCon Task is submitted to the OpCon MFT Agent and the group associated with the request does not exist, the group is created.
+When a OpCon Task is submitted to the OpCon MFT Agent and the group associated with the request does not exist, the group is created. A group that has no settings of its own uses the settings of the **General** group.
 
 ```
 Example
@@ -50,11 +50,11 @@ Select the required group from the list.
 
 Field                 | Description
 --------------------- | -----------
-**Prune Old Data**    | The duration that data is stored for the group before being deleted. Enter a number followed by month, day, or hour (singular or plural), for example `12 months` or `30 days`. A leading + or - is ignored. Any other value is rejected and that group is not pruned. The default is 12 months. Values in hours make pruning run hourly. 
+**Prune Old Data**    | The duration that data is stored for the group before being deleted. Enter a number followed by month, day, or hour (singular or plural), for example `12 months` or `30 days`. A leading + or - is ignored. Any other value is rejected and that group is not pruned. The default is 12 months. Values in hours make pruning run hourly. Starting with version 3.13.10, the OpCon MFT Agent also deletes the job definitions in the group that have had no run within this period, are not running, and have no schedule of their own. OpCon re-creates a deleted job definition the next time it starts the job.
 **Email To**          | The email address where error notifications are sent. To include multiple addresses, separate each one with a comma (,).
-**Message Subject**   | Subject line of error notification emails (use macros to provide default information). 
-**Message Body**      | Email body of error notification emails (use macros to provide default information). 
-**Attach Log Files**  | Select this option to attach the log files to the error notification.
+**Message Subject**   | Subject line of error notification emails (use macros to provide default information). The default is `%job_name & " failed at " & %step_name`.
+**Message Body**      | Email body of error notification emails (use macros to provide default information). The default is `%job_name & " failed at " & %step_name & %crlf & %error_string & %crlf & %job_details`.
+**Attach Log Files?** | Select this option to attach the log files to the error notification. This option is selected by default.
 
 
 It is possible to perform macro substitution in the subject and message data by using the & sign to indicate string concatenation between macros and literal quoted strings.   
@@ -102,7 +102,7 @@ The group name is derived from the OpCon Department Name associated with the OpC
 
 **What happens if a group does not exist when a job runs?**
 
-If the group associated with a job submission does not exist in the OpCon MFT Agent, the group is created automatically with default settings. Configure the group explicitly if custom retention or notification settings are required.
+If the group associated with a job submission does not exist in the OpCon MFT Agent, the group is created automatically and uses the settings of the **General** group. Configure the group explicitly if custom retention or notification settings are required.
 
 **What does the Prune Old Data setting control?**
 

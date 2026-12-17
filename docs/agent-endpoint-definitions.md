@@ -67,27 +67,55 @@ Field                        | Description
 ---------------------------- | -----------
 **Site Name**                | (Required) This is a unique name that is used to identify the site consisting of alphanumeric characters. 
 **Default Site**             | Not relevant to OpCon MFT implementation. 
-**Server URL/IP Address**    | (Required) The host name or IP address of the remote server. 
+**Anonymous**                | Select this option to use `Anonymous` as the user name for this site. Some FTP sites permit anonymous logons and others do not.
+**Server URL/IP Address**    | (Required) The host name or IP address of the remote server. For Amazon Web Services S3 and Azure Blob Storage sites, this field is replaced by the fields described in [Amazon S3 and Azure Blob Storage sites](#amazon-s3-and-azure-blob-storage-sites).
 **User ID**                  | (Required) Specify the user name for this FTP site. 
-**Server Type**              | (Required) Select the server type from the list (***FTP, FTPS Explicit, FTPS Explicit Control only, FTPS Explicit Clear Control, FTPS Implicit (FTP + Implicit TLS), SFTP (SSH File Transfer Protocol), HTTP 1.1, HTTPS (HTTP 1.1 + Implicit TLS), Amazon Web Services S3, Azure Blob Storage***).
+**Server Type**              | (Required) Select the server type from the list (***FTP, FTPS Explicit, FTPS Explicit Control only, FTPS Explicit Clear Control, FTPS Implicit (FTP + Implicit TLS), SFTP (SSH File Transfer Protocol), HTTP 1.1, HTTPS (HTTP 1.1 + Implicit TLS), Amazon Web Services S3, Azure Blob Storage***). New sites default to SFTP.
 **Password**                 | (Required) Specify the password for this FTP site. If using an anonymous logon, typically an e-mail address can be used as the password.
 **Verification**             | (Required) Re-enter the password.
 **Compression**              | Select the compression level from the list (***Disabled, Fastest, Faster, Normal, Better, Maximum***).
 **Limit Transfer Rate**      | If enabled, specify the approximate maximum transfer rate (in kilobytes per second) for uploads and downloads. Specify ***0*** or ***Unlimited*** to enable data transfer at the fastest speed possible. For example, to limit to roughly ***100*** kilobytes per second of bandwidth, enter ***100*** into this field. 
 **Initial Server Directory** | Specify an FTP site directory to set as the default directory (current working directory) upon a successful logon. 
 **Initial Local Directory**  | Specify the local folder to set as the active (current) folder upon a successful log on. 
-**Default Transfer Mode**    | Select the default file transfer mode from the list (***Binary, Ascii, Ebcdic***). This is the transfer mode used when files are sent or received using the OpCon MFT client applet. When running a script, this is the transfer mode used unless it is overridden with the /type option in the SENDFILE or RCVFILE commands. The default is binary (***Binary***). ***Ebcdic*** mode is enabled only when IBM Host Features has been selected when configuring the site.
-**Connection Port**          | Change the port number used by server at this site. Do not change this value unless specifically directed to do so by an FTP site system administrator. The default depends on the server type: 21 for FTP and explicit FTPS, 990 for implicit FTPS, 22 for SFTP, 80 for HTTP and 443 for HTTPS. New sites default to SFTP. 
+**Default Transfer Mode**    | Select the default file transfer mode from the list (***Binary, ASCII, EBCDIC***). This is the transfer mode used when files are sent or received using the OpCon MFT client applet. When running a script, this is the transfer mode used unless it is overridden with the /type option in the SENDFILE or RCVFILE commands. The default is binary (***Binary***). ***EBCDIC*** mode is enabled only when the **IBM Host** option has been selected in the **Customize FTP** settings of the site.
+**Connection Port**          | Change the port number used by server at this site. Do not change this value unless specifically directed to do so by an FTP site system administrator. The default depends on the server type: 21 for FTP and explicit FTPS, 990 for implicit FTPS, 22 for SFTP, 80 for HTTP, and 443 for HTTPS, Amazon Web Services S3, and Azure Blob Storage. The port cannot be changed for Amazon Web Services S3 and Azure Blob Storage sites. 
 **Time Out**                 | Specify the default time-out period (in seconds) to wait for a logon to complete or for interruptions in sending or receiving files to be resolved. This time-out may be used separately, or in conjunction with the FTP retries control, to recover from failed logons. The default value is 30 seconds.
-**Retry Count**              | How many attempts to retry the transfer. 
-**Retry Delay**              | The delay between retry attempts. 
-**SSH Key Auth**             | Enable SSH key or SSL certificate authentication. 
-**Ignore Directory Errors**  | Check this to allow changing into directories whose existence cannot be verified (SFTP and HTTP only).
-**Proxy Settings**           | If enabled, specify the proxy settings.
+**Retry Count**              | How many attempts to retry the transfer. The default is 2.
+**Retry Delay**              | The delay, in seconds, between retry attempts. The default is 1.
+**Region**                   | The AWS region of the bucket. Appears only for Amazon Web Services S3 sites.
+**TLS Client Cert**          | Select this option to authenticate with a TLS client certificate, and then select the certificate. For SFTP sites, this option is labeled **SSH Key Auth** and selects an SSH key instead. Certificates and keys are defined in [Encryption Definitions](./agent-encryption-definitions.md).
+**Ignore Directory Errors**  | Select this option to allow changing into directories whose existence cannot be verified (SFTP and HTTP only).
+**Proxy Settings**           | If enabled, specify the proxy settings: **URL\IP Address**, **User ID**, **Password**, **Verification**, **Port**, and **Proxy server type** (***Default/None, FTPACCT, FTPOPEN, FTPSITE, FTPUSER, Simple relay, SOCKS4, SOCKS4a, SOCKS5, Web Standard, Windows IE***).
+**Quote On Logon**           | A command to send to the server immediately after logging in. Appears only for FTP and FTPS Explicit sites.
 
 Once defined, test connectivity by selecting the **Test** button. When performing a test, if the connection information does not work, the system asks if it should scan through the various protocol options. If one is found, it asks if this should be saved.
 
 When completed select the **OK** to save the new definition or changes.
+
+#### Amazon S3 and Azure Blob Storage sites
+
+For these server types, some fields of the site definition change their label.
+
+Server Type                  | Field                       | Description
+---------------------------- | --------------------------- | -----------
+**Amazon Web Services S3**   | **Bucket**                  | The name of the S3 bucket. Replaces **Server URL/IP Address**.
+**Amazon Web Services S3**   | **Access Key**              | The AWS access key. Replaces **User ID**.
+**Amazon Web Services S3**   | **Secret Key**              | The AWS secret key. Replaces **Password**.
+**Azure Blob Storage**       | **Azure Provider Endpoint** | Select the Azure environment from the list (***AzureCloud, AzureUSGovernment, AzureGermanCloud, AzureChinaCloud, DevelopmentStorage, CustomConnectionString***). Select ***CustomConnectionString*** to enter your own connection string. Replaces **Server URL/IP Address**.
+**Azure Blob Storage**       | **Account Name**            | (Required) The storage account name. Replaces **User ID**.
+**Azure Blob Storage**       | **Account Key / SAS**       | The storage account key or shared access signature. Replaces **Password**.
+
+#### Advanced site settings
+
+Next to the **Server Type** field, the site definition provides links to additional settings for the selected server type.
+
+Setting              | Applies to       | Description
+-------------------- | ---------------- | -----------
+**Customize FTP**    | FTP and FTPS     | **Account** (an account name, if the site requires one), **My IP Address** and **Port Range** (the address and port range for active mode data transfers), **Pasv Data Port**, **Passive Mode** (select it if the site or a firewall requires passive mode), **IBM Host** (features for IBM host computers), **Restrict Data IP** (select it if you have problems establishing a data connection), and **List Type** (overrides the default remote directory listing command).
+**Advanced TLS**     | TLS server types | **TLS Options**, **TLS Method** (the initial handshake method), **TLS Ciphers** (the cipher list, in OpenSSL cipher string format; the default is `ALL:@STRENGTH`), **TLS Minimum Version**, **TLS Maximum Version**, **Reuse TLS Session on Data Channel**, and **Unidirectional TLS Shutdown of Data Channel** (FTPS only).
+**Advanced SSH**     | SFTP             | The algorithms the site may use, on the **Kex**, **Hostkeys**, **Ciphers**, **HMAC**, and **Compression** tabs. Select the algorithms to allow, and drag the rows to set their order of priority.
+
+The **Enable FIPS mode by default** option on the **Managed Sites** page applies FIPS mode to site connections. When it is selected, the **Advanced SSH** lists offer only the algorithms that FIPS mode allows.
 
 ## FAQs
 
