@@ -49,7 +49,9 @@ check does that.
 Rewritten by each weekly full check: doc-impacting changes on `develop` that no release
 contains yet. Early warning for writers, not documentation.
 
-*None recorded yet.*
+**2026-12-17:** none. `origin/develop` has the same tree as `3.13.10`. The three commits listed in
+`3.13.10..origin/develop` (OCAG-1852 and the 2026-11-16 release-notes update) are the pre-squash
+copies of changes the `3.13.10` tag already carries.
 
 ## Delta history
 
@@ -62,10 +64,27 @@ changed and the tickets behind them, and the tickets judged to have no doc impac
 
 What the released product has that no page documents yet. Rewritten by each coverage check (weekly full check, or `--backfill`).
 
-_No coverage check has run yet._
+**2026-12-17 at 3.13.10** (approximate): 238 items inventoried, 123 covered, 104 written this run, 11 still missing.
+Scope: the OpCon MFT surface (install and upgrade, agent web UI and Configurator settings, sites, keys, groups,
+task steps, result codes, MFT Server Console, logs). The Robo-FTP script command language, documented in the
+shipped help file, was not inventoried.
+
+Still missing:
+
+- Task step options the agent supports, if Solution Manager exposes them (confirm in Solution Manager first): get (Search Subdirectories, File Order, Multiple Files, Minimum Size, Minimum/Maximum Age) -> `agent-task-definitions.md`
+- put (Preserve Path, Temp Prefix/Suffix) -> `agent-task-definitions.md`
+- decompress (Extract to a Single Directory) -> `agent-task-definitions.md`
+- decrypt (Search/Replace Pattern) -> `agent-task-definitions.md`
+- Create Directory server event (OpCon trigger name and ID unknown) -> `server-triggers.md`
+- Events the agent sends for its own transfers (upload, download, copy, move, delete file, delete directory, append) as triggers -> `server-triggers.md`
+- **Clients Online Now** window -> `server-overview.md`
+- Server Console **Information**, **Administration**, **License** and **Automation** nodes -> `server-overview.md`
+- Share **Invite** email -> `server-file-sharing.md`
+- PGP encryption of HTTP uploads in the browser (**HTTP Upload PGP Key:**) -> `server-file-sharing.md`
+- Debug Data **Export** / **Include settings?** contents -> `trouble-shooting.md`
 
 ## Full-check history
 
 Newest first. One line per weekly full check, even when nothing was wrong.
 
-*None yet.*
+- 2026-12-17 at 3.13.10: 21 pages checked, 10 corrected.
