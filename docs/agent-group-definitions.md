@@ -94,6 +94,19 @@ Body
 
 ```
 
+### Adding a group
+
+To add a group, complete the following steps:
+
+1. In the **Job Groups** list, select **Add New Group**. The **New Group Name** field is displayed.
+2. In the **New Group Name** field, enter the name of the group.
+3. Enter the group settings described in the table above.
+4. Select the **Save Group Settings** button. The message "These changes were saved." is displayed.
+
+### Deleting group settings
+
+To delete the settings of a group, select the group in the **Job Groups** list and select the **Delete Group Settings** button. The group then uses the settings of the **General** group. You cannot delete the settings of the **General** group.
+
 ## FAQs
 
 **How is a group name determined?**

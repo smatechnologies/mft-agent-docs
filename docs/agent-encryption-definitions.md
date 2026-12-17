@@ -106,6 +106,24 @@ When completed select the **OK** to save the new definition.
 
 Keys that the OpCon MFT Agent cannot use for encryption or decryption, such as EdDSA (Ed25519) keys or keys with an ECDH Curve25519 subkey, are not imported. A message names each key that was not imported.
 
+### Exporting a PGP Key
+
+Export your public key to send it to a trading partner who encrypts files for you. You can also export the secret (private) key with it.
+
+To export a PGP key, complete the following steps:
+
+1. In the **Key Name** column of the PGP key list, select the key name. A window with the key details is displayed.
+2. Select the **Export** button. The **Export PGP Key** window is displayed.
+3. (Optional) Select the **Do Not ASCII Armor** option to export the key in binary format instead of ASCII-armored text.
+4. At the **Include secret key in export?** prompt, select one of the following buttons:
+
+    | Button | Result |
+    |---|---|
+    | **Yes** | The public key and the secret key are exported. The **PGP Passphrase** window shows the key passphrase, which you need to import the key on another computer. |
+    | **No** | Only the public key is exported. |
+
+The key file is saved to your browser's **Downloads** folder, and a message shows the file name. An ASCII-armored export has the `.asc` extension and a binary export has the `.pgp` extension. A public-key-only export ends in `_pub.asc` or `_pub.pgp`.
+
 ## TLS Certificates and Signing Requests
 A certificate is a digitally signed document that identifies a person, organization, or server and provides a copy of their public key for encryption. The digital signature may either be that of a third party Certificate Authority (CA) or the certificate may have been ***self-signed*** by its creator. The CA may be a well-known public organization that investigates and verifies the identity of an applicant before signing a certificate on their behalf or it could be software running on a server on your company's internal network. Data encrypted with the certificate's public key can only be decrypted using the private key held by the owner of the certificate.
 
@@ -167,6 +185,22 @@ Field                     | Description
 **Verification**          | (Required) Password verification.
 
 When completed select the **OK** to import the certificate.
+
+### Managing Certificates and Signing Requests
+
+The certificate list shows each certificate and signing request with its **Subject/Common Name**, its **Expires** date, and the **Default** column. A signing request shows **Import Signed Cert** in the **Expires** column until you import the certificate that the CA signed.
+
+Each row offers the following actions:
+
+Action                            | Available for         | Description
+--------------------------------- | --------------------- | -----------
+**Default**                       | Certificates          | Select this option to make the certificate the default client certificate. Only a certificate that has an associated private key can be the default.
+**View**                          | Certificates          | Opens the **TLS Certification Details** window, which shows the **Subject:**, the **Issuer:**, and the **Passphrase:** of the certificate.
+**Export**                        | Certificates          | Exports the certificate. A prompt asks whether to export the private key as well. Select **Yes** to include the private key or **No** to export the certificate only. Do not share the private key with others.
+**Add Intermediate Certificate**  | Certificates          | Opens the **Import Intermediate Certificate** window. Select the **Browse** button, select the intermediate certificate file, and select **OK** to add it to the certificate.
+**Import Signed Certificate**     | Signing requests      | Opens the **Import Signed Certificate** window. Select the **Browse** button, select the certificate file that the CA returned, and select **OK** to import it.
+**Export**                        | Signing requests      | Exports the signing request so that you can submit it to a CA.
+**Delete**                        | Certificates and signing requests | Deletes the certificate or signing request after you confirm.
 
 ## SSH Keys
 Secure File Transfer Protocol (SFTP) is a method of transferring files between a client and server over a secure, encrypted connection (as opposed to regular FTP, which functions over an insecure connection). The security in SFTP comes through its integration with the SSH (or Secure Shell) protocol. SSH provides an encrypted transport layer over which the SFTP commands run, and over which files are transferred. Regular FTP connections usually utilize port 21 for connections, while SSH servers use port 22.
@@ -231,6 +265,32 @@ Ed25519 keys must be in OpenSSH format with no passphrase. When you select Ed255
 
 When completed select the **OK** to import the SSH Key.
 If necessary select **Copy Public Key** to extract a copy of the public key. You can export the public key in **OpenSSH**, **SSH1** or **SSH2** format.
+
+### Viewing and Exporting an SSH Key
+
+The **SSH Key Pairs** list shows the SSH keys that are defined. Select a key name to open a window with the key details:
+
+Field              | Description
+------------------ | -----------
+**Finger Print**   | The fingerprint of the key.
+**Algorithm**      | The key algorithm.
+**Bits**           | The key size in bits.
+**Key Passphrase** | The passphrase saved with the key, if any.
+
+To export an SSH key, complete the following steps:
+
+1. In the **SSH Key Pairs** list, select the key name. A window with the key details is displayed.
+2. Select the **Export** button. The **EXPORT SSH KEY** window is displayed.
+3. Export the public key, the private key pair, or both:
+
+    | Section | Action |
+    |---|---|
+    | **Public Key** | Select the **OpenSSH**, **SSH1**, or **SSH2** format option. Then select **Copy Public Key** to copy the public key, or **Export Public Key** to save it to a file. |
+    | **Private Key Pair** | Select the **Export Key Pair** button to save the key pair to a `.key` file. The **Format:** shows the format of the file: OpenSSH for Ed25519 keys and PEM for other keys. |
+
+4. Select the **Close** button. The window is closed.
+
+To delete an SSH key, select the **Delete** button in the key details window and confirm.
 
 ## FAQs
 
