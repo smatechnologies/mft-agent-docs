@@ -88,11 +88,20 @@ The AgentProxy calls `api/agent/info` (GET) on a timed basis. The same available
 
 </details>
 
+## Agent authentication
+
+OpCon authenticates to the OpCon MFT Agent with an authentication token. The agent issues its first token without authentication only during one of these windows:
+
+- The 24 hours after the OpCon MFT Agent is installed
+- The 30 minutes after you select the **Reset AuthToken Deadline** button on the **Scheduler Settings** tab of the Configurator
+
+Selecting **Reset AuthToken Deadline** clears the token the agent has stored, so OpCon must authenticate the agent again within the 30-minute window. Outside these windows, only a request that presents the current token can obtain a new one. For the authentication procedure, see [MFT Agent installation](./agent-installation.md).
+
 ## Job logs
 
 When a job starts, OpCon stores a JORS entry in the SMASTER_AUX table. When job logs are requested, the SMALSAMDataRetriever reads this entry and connects to the OpCon MFT Agent to retrieve the task status and step-by-step details.
 
-Job logs are retrieved on demand — they are not stored within OpCon. See [Troubleshooting](./trouble-shooting.md) for instructions on viewing job logs from Solution Manager.
+Job logs are retrieved on demand — they are not stored within OpCon. Starting with version 3.13.10, the job status and step details that the OpCon MFT Agent returns show timestamps in the local time of the OpCon MFT Agent machine. A request that adds the `utc=true` query parameter receives the timestamps in UTC, as earlier versions returned them. See [Troubleshooting](./trouble-shooting.md) for instructions on viewing job logs from Solution Manager.
 
 <details>
 <summary>View JORS technical details</summary>

@@ -26,9 +26,9 @@ OpCon MFT maintains general debug logs for each interpreter process run as well 
 
 Logs for job runs rotate out according to the **Prune Old Data** field in the OpCon MFT settings. The default retention period is 1 year.
 
-Debug logs are deleted after 4 days by default. You can change the retention period on the **Debug Data** page of the web UI. When the **Extra Debug Data** option is enabled, these files can grow significantly and may need to be purged manually. Debug logs are located in `C:\Program Files\OpConMFT 3.13\ProgramData\debug` and `C:\Program Files\OpConMFT 3.13\UserData\USER_NAME\debug`. The latter folder is only relevant when running the Scheduler Service under a non-default user (default is SYSTEM).
+Debug logs are deleted after 4 days by default. You can change the retention period in the **Discard debug data after** field on the **Debug Data** page of the web UI. When the **Record extra debug data** option is selected, these files can grow significantly and may need to be purged manually. Debug logs are located in `C:\Program Files\OpConMFT 3.13\ProgramData\debug` and `C:\Program Files\OpConMFT 3.13\UserData\USER_NAME\debug`. The latter folder is only relevant when running the Scheduler Service under a non-default user (default is SYSTEM).
 
-The server maintains its own set of logs — one for each internal server (FTP/HTTP and FTPS separately). These are rotated out after a default of 4 days.
+The server maintains its own set of logs — one for the FTP server and one for the SFTP server. These are rotated out after a default of 4 days.
 
 The size of logs varies depending on the protocol used and the specifics of individual file transfer job runs.
 

@@ -31,7 +31,7 @@ OpCon MFT consists of two major components that are integrated with OpCon using 
 
 The OpCon MFT environment comprises many components that work together to provide the full managed file transfer solution.
 
-The current version is 3.13.9.
+The current version is 3.13.10.
 
 ## Key capabilities
 

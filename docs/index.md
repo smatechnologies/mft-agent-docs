@@ -2,6 +2,7 @@
 title: OpCon MFT
 description: "Documentation for OpCon MFT, the managed file transfer agent and server for OpCon."
 tags:
+  - Conceptual
   - Overview
   - System Administrator
   - Automation Engineer

@@ -57,13 +57,14 @@ When **Download Logs** is selected, a message appears at the bottom of the scree
 
 ![Agent Job Logs](../static/img/agent-job-information-3.png)
 
-The downloaded log package contains three files:
+The downloaded log package contains the following files:
 
 | File | Contents |
 |---|---|
 | **[Content_Type].xml** | Package metadata |
 | **271.ini** | Generated job definition showing all step configurations (271 is the OpCon MFT Agent jobId) |
-| **271_script.log** | Trace log for the task run |
+| **271_script.log** | Script log for the task run |
+| **271_trace.log** | Trace log for the task run |
 
 <details>
 <summary>View example job log output</summary>
@@ -215,6 +216,85 @@ Key things to look for in the log:
 ```
 
 </details>
+
+## OpCon MFT Agent logs and diagnostic settings
+
+The OpCon MFT Agent writes its own logs on the server where it is installed. Use these logs together with the SMAApiAgentNetcom.log when a job starts but does not complete as expected.
+
+### Job run logs
+
+Each job run writes its logs to the `ProgramData\FrameWork\Logs\<job group>\<job name>` folder in the OpCon MFT installation folder. Each file name starts with the OpCon MFT Agent jobId of the run:
+
+| File | Contents |
+|---|---|
+| `<jobId>.ini` | The job definition used for the run |
+| `<jobId>_script.log` | The script log for the run |
+| `<jobId>_trace.log` | The trace log for the run |
+
+These are the files included when you select **Download Logs** for a job.
+
+### Debug data
+
+Debug data is diagnostic information for use by Continuous technical support. To view these settings, go to the **Settings** menu in the OpCon MFT Agent web UI and select **Debug Data**.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Record Debug Data** | Selected | Debug data is recorded for each run of the command interpreter. |
+| **Record extra debug data** | Cleared | Additional debug data is recorded. Select this option only when technical support asks for it: the files can grow significantly. |
+| **Discard debug data after** | 4 days | Debug data older than this is deleted automatically. |
+| **Send Crash Reports** | — | Crash reports are sent when an OpCon MFT program stops unexpectedly. |
+
+The page lists the recorded debug data by date and size. Select **Export** to save the debug data in a file for technical support, or select **Delete** to remove it.
+
+### Script and trace logs
+
+To configure the general script and trace logs, go to the **Settings** menu in the OpCon MFT Agent web UI and select **Logging**.
+
+| Setting | Description |
+|---|---|
+| **Script Log File** | Records the script commands that run and their results. The default file name is `OpConMFT_Script.log`. Cleared by default. |
+| **Trace Log File** | Records detailed trace information. The default file name is `OpConMFT_Trace.log`. Cleared by default. |
+| **Number of backup log files to keep** | The number of earlier log files kept when a new log file is started. |
+| **Log Rotation** | When to start a new log file: **When the log file reaches** a size in MB, or **Each calendar day**. |
+
+These settings do not affect the job run logs, which every job run writes.
+
+### Advanced logging options
+
+The Desktop Configurator provides two additional diagnostic options, for use by Continuous technical support. To open them, select **Logging** in the Desktop Configurator and then select the **Advanced** button. The **Logging Options** window is displayed.
+
+| Option | Description |
+|---|---|
+| **Enhanced License Logging** | Records additional detail about license checks. |
+| **Enhanced Snapshot DB Logging** | Framework jobs record their file tracking databases and directory listings. |
+
+Both options are cleared by default. Select the **Reset to Defaults** button to clear them.
+
+### Server logs
+
+The OpCon MFT Server writes one log file for the FTP server and one for the SFTP server. To configure them, go to the **Server** menu in the OpCon MFT Agent web UI and select **Logging**.
+
+| Setting | Description |
+|---|---|
+| **Log events for servers** | Server events are written to the log files. |
+| **Resolve IP addresses into host name** | Connecting addresses are written as host names. |
+| **Log raw client messages** | The messages received from connected users are written to the log files. |
+| **Number of backup log files to keep** | The number of earlier log files kept when a new log file is started. |
+| **Log Rotation (When to create a new log file?)** | **When the log file size reaches** a size in MB (100 MB by default), or **Each calendar day**. |
+| **FTP Log File** and **SFTP Log File** | The location of each log file. Select **Download FTP Log** or **Download SFTP Log** to save a copy. |
+
+### Configuration backups
+
+Each day, the Scheduler Service backs up the OpCon MFT configuration file, `config.xml`, and the configuration file of each user. It makes the backup when the service starts and after each midnight, local time. Each backup is saved as `config_<yyyy-MM-dd>.xml` in a `ConfigBackups` folder next to the configuration file it copies. The 30 newest backups are kept.
+
+A configuration file that fails validation, or that holds no settings, is not backed up, and the existing backups are kept.
+
+### Services
+
+| Service | Display name |
+|---|---|
+| `SchedulerService0313` | **SMA OpConMFT 3.13 Scheduler Service** |
+| `OpConMFTServer0313` | **SMA OpConMFT Server 3.13** |
 
 ## Internal components reference
 
