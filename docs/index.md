@@ -34,6 +34,7 @@ OpCon MFT is a managed file transfer solution integrated with OpCon, enabling au
 
 - [System Requirements](./agent-system-requirements.md)
 - [Installation](./agent-installation.md)
+- [Settings Backup and Restore](./agent-settings-backup.md)
 - [Endpoint Definitions](./agent-endpoint-definitions.md)
 - [Encryption Definitions](./agent-encryption-definitions.md)
 - [Group Definitions](./agent-group-definitions.md)

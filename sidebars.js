@@ -15,6 +15,7 @@ module.exports = {
       items: [
         'agent-system-requirements',
         'agent-installation',
+        'agent-settings-backup',
         'agent-endpoint-definitions',
         'agent-encryption-definitions',
         'agent-group-definitions',

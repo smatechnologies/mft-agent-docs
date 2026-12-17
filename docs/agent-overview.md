@@ -43,6 +43,7 @@ A task consists of multiple steps that run in a specific order: retrieving a fil
 |---|---|
 | [System Requirements](./agent-system-requirements.md) | Minimum hardware and software requirements for installing the OpCon MFT Agent |
 | [Installation](./agent-installation.md) | How to install, configure, and authenticate the OpCon MFT Agent with OpCon |
+| [Settings Backup and Restore](./agent-settings-backup.md) | How to export and import the OpCon MFT Agent settings, and import settings from an earlier version |
 | [Endpoint Definitions](./agent-endpoint-definitions.md) | How to define local path endpoints and remote site endpoints |
 | [Encryption Definitions](./agent-encryption-definitions.md) | How to configure PGP keys, TLS certificates, and SSH keys |
 | [Group Definitions](./agent-group-definitions.md) | How to configure job group attributes including data retention and error notifications |

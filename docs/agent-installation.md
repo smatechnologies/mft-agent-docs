@@ -38,6 +38,24 @@ To retrieve the port number, complete the following steps:
 1. In the Windows Start menu, open the **OpConMFT 3.13** folder and select **Desktop Configurator**. The Configurator opens.
 2. Select the **Scheduler** option from the tree view, then select **Scheduler Settings**. The port number is displayed in the **UI Port** field.
 
+### Scheduler Settings options
+
+The **Scheduler Settings** tab of the **Scheduler** option in the Configurator controls the **SMA OpConMFT 3.13 Scheduler Service**. Changing most of these options requires running the Configurator as an administrator, and the Configurator stops the service before it applies the change. Select the **Start** button to start the service again when you finish.
+
+| Option | Description |
+|---|---|
+| **Scheduler Service:** | Shows the status of the service. Use the **Install** and **Start** buttons next to it to install, start, or stop the service. |
+| **UI Port** | The port of the OpCon MFT Agent web UI and REST API. OpCon uses this port to communicate with the agent. Changing it requires stopping the service. |
+| **Use SSL/TLS** | Serves the web UI and REST API over HTTPS with the certificate in the **Selected Certificate** field. See [Enable SSL/TLS](#enable-ssltls). |
+| **Run Jobs As User** | The Windows account the service runs jobs as: **Local System** (the default), **Network Service**, or **User Account**. For **User Account**, enter the account and its password in the **Password** and **Verify** fields. Changing this option uninstalls the service, so you must install it again. |
+| **Database Settings** | The database where the service stores job groups, jobs, and runs: **Integrated SQLite DB** (the default, stored in `SchedulerService.sqlite`), **Microsoft SQL Server** (enter the **Instance** and **Database**; the service connects with Windows authentication), or **Oracle** (enter the **Connection** string). Changing the database can result in a loss of existing scheduler data. Export the settings with scheduler data first. |
+| **Clustered (Requires shared Program Data Directory)** | Runs the service in clustered mode, so that more than one Scheduler Service can share one scheduler database and a shared program data directory. Clustered mode requires a shared database, so it is not available with **Integrated SQLite DB**. Cleared by default. |
+| **Reset AuthToken Deadline** | Opens a 30-minute window in which OpCon can authenticate the agent again. See [OpCon MFT Agent configuration](#opcon-mft-agent-configuration). |
+
+:::warning
+Do not run more than one Scheduler Service against the same database unless the **Clustered (Requires shared Program Data Directory)** option is selected on each of them.
+:::
+
 ### Enable SSL/TLS
 
 The installer creates a self-signed certificate for `localhost` and turns on **Use SSL/TLS**, so the web UI uses HTTPS by default. Replace that certificate with one issued for the server's host name so that browsers and OpCon trust the connection. To replace the certificate, complete the following steps:
@@ -116,11 +134,11 @@ The OpCon MFT Agent accepts the initial authentication for 24 hours after it is 
 
 ## MFT Agent upgrade
 
-The installer replaces an existing installation when you upgrade from version 3.13.0 or later. Earlier versions install alongside the new version, and you import their settings with the Settings Importer.
+The installer replaces an existing installation when you upgrade from version 3.13.0 or later. Earlier versions install alongside the new version, and you import their settings with the Settings Importer. See [Back up and restore OpCon MFT Agent settings](./agent-settings-backup.md).
 
 Updating the OpCon MFT Agent requires careful preparation to avoid communication issues. To upgrade the agent, complete the following steps:
 
-1. Back up the configuration files. In the installation directory (default: `C:\Program Files\OpConMFT 3.13`), open the `ProgramData` folder and copy `config.xml` and `SchedulerService.sqlite` to a safe location. A server snapshot is also recommended as an additional restore point.
+1. Back up the configuration files. In the installation directory (default: `C:\Program Files\OpConMFT 3.13`), open the `ProgramData` folder and copy `config.xml` and `SchedulerService.sqlite` to a safe location. You can also export the settings, including the scheduler data, from the Configurator. See [Back up and restore OpCon MFT Agent settings](./agent-settings-backup.md). A server snapshot is also recommended as an additional restore point.
 2. Confirm that no OpCon MFT jobs are currently running.
 3. Stop the OpCon MFT Agent communication to prevent new job runs during the upgrade.
 4. Stop the Windows OpCon MFT services.
@@ -146,5 +164,6 @@ The port number is configured during installation and displayed in the **UI Port
 **Related topics:**
 
 - [MFT Agent system requirements](./agent-system-requirements.md)
+- [Back up and restore OpCon MFT Agent settings](./agent-settings-backup.md)
 - [MFT Server installation](./server-installation.md)
 - [Architecture](./architecture.md)
