@@ -68,14 +68,14 @@ To configure and start the OpCon MFT Server, complete the following steps:
 
    ![Server Configuration](../static/img/opcon-mft-server-start-ftp-server.png)
 
-3. (Optional) To enable web file sharing over HTTPS (recommended), select the **SSL/TLS Options** tab and enter a port number in the **HTTPS Port (Usually 443):** field. HTTPS protects user logins and files in transit.
+3. (Optional) To enable web file sharing over HTTPS (recommended), select the **SSL/TLS Options** tab and enter a port number in the **HTTPS Port (Usually 443):** field. The field is available only when the **Use TLS** option is selected and a certificate is selected. HTTPS protects user logins and files in transit.
 4. (Optional) To enable web file sharing over HTTP instead, select the **General Settings** tab and enter a port number in the **HTTP Port:** field.
 5. Select the **Apply** button. The settings are saved.
 6. Select the **Start FTP** button. The FTP server starts and the button changes to **Stop FTP**.
 
 If the button already reads **Stop FTP**, the FTP server is running.
 
-For additional information on FTP and SFTP server configuration fields, open the help file by selecting **Server Help File** in the **OpConMFT n.nn** application menu.
+For each FTP and SFTP server configuration field, see [MFT Server configuration reference](./server-configuration-reference.md). For additional information, open the help file by selecting **Server Help File** in the **OpConMFT n.nn** application menu.
 
 ### Default listeners
 
@@ -126,6 +126,7 @@ For additional information on user definition fields, open the help file by sele
 **Related topics:**
 
 - [MFT Server system requirements](./server-system-requirements.md)
+- [MFT Server configuration reference](./server-configuration-reference.md)
 - [MFT Agent installation](./agent-installation.md)
 - [Server triggers](./server-triggers.md)
 - [Server file sharing](./server-file-sharing.md)

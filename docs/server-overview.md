@@ -52,6 +52,7 @@ Once the OpCon MFT Server is registered with OpCon and running, the web UI shows
 |---|---|
 | [System Requirements](./server-system-requirements.md) | Minimum hardware and software requirements for installing the OpCon MFT Server |
 | [Installation](./server-installation.md) | How to register the webhook, start the server, and define server users |
+| [Configuration Reference](./server-configuration-reference.md) | Settings for the FTP and SFTP servers, server keys, server access, and user passwords in the OpCon MFT Server Console |
 | [Triggers](./server-triggers.md) | How to configure CloudEvents trigger filters and map file events to OpCon actions |
 | [File Sharing](./server-file-sharing.md) | How server users upload, download, and share directories through a web browser |
 | [Virtual Folders](./server-virtual-folders.md) | How to map external directories and network shares as virtual folders for server users |

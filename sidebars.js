@@ -31,6 +31,7 @@ module.exports = {
       items: [
         'server-system-requirements',
         'server-installation',
+        'server-configuration-reference',
         'server-triggers',
         'server-file-sharing',
         'server-virtual-folders',

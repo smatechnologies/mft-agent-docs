@@ -52,6 +52,7 @@ OpCon MFT is a managed file transfer solution integrated with OpCon, enabling au
 
 - [System Requirements](./server-system-requirements.md)
 - [Installation](./server-installation.md)
+- [Configuration Reference](./server-configuration-reference.md)
 - [Triggers](./server-triggers.md)
 - [File Sharing](./server-file-sharing.md)
 - [Virtual Folders](./server-virtual-folders.md)
